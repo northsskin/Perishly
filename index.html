@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WEREWOLF — Blackwood Village</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══ TITLE ══════════════════════════════════════════════════════════════ -->
+<div id="s-title" class="screen active">
+  <div class="stars"></div>
+  <div class="title-wrap">
+    <div class="pixel-moon">🌕</div>
+    <h1 class="game-title">WEREWOLF</h1>
+    <p class="game-sub">BLACKWOOD VILLAGE</p>
+    <p class="flavor-text">6 villagers.<br/>One is a werewolf.<br/>Find them before it's too late.</p>
+    <button class="px-btn" id="btn-play">▶ START GAME</button>
+  </div>
+</div>
+
+<!-- ══ ROLE REVEAL ════════════════════════════════════════════════════════ -->
+<div id="s-role" class="screen">
+  <div class="stars"></div>
+  <div class="role-wrap">
+    <p class="reveal-eyebrow">YOUR ROLE</p>
+    <div class="role-card" id="role-card">
+      <div class="role-card-inner" id="role-card-inner">
+        <div class="role-card-back">?</div>
+        <div class="role-card-front" id="role-card-front">
+          <div class="role-icon" id="role-icon">🐺</div>
+          <div class="role-name" id="role-name">WEREWOLF</div>
+          <div class="role-desc" id="role-desc">Each night, choose a villager to eliminate.</div>
+        </div>
+      </div>
+    </div>
+    <button class="px-btn mt-lg" id="btn-begin">BEGIN NIGHT →</button>
+  </div>
+</div>
+
+<!-- ══ NIGHT ACTION ═══════════════════════════════════════════════════════ -->
+<div id="s-night" class="screen">
+  <div class="night-bg"></div>
+  <div class="night-wrap">
+    <div class="phase-badge wolf-badge">🌙 NIGHT <span id="night-round-num">1</span></div>
+    <h2 class="night-heading" id="night-heading">THE VILLAGE SLEEPS</h2>
+    <p class="night-sub" id="night-sub">Choose your target.</p>
+    <div class="player-grid" id="night-player-grid"></div>
+    <button class="px-btn confirm-btn" id="btn-confirm-night" disabled>CONFIRM →</button>
+  </div>
+</div>
+
+<!-- ══ NIGHT RESULT ════════════════════════════════════════════════════════ -->
+<div id="s-night-result" class="screen">
+  <div class="night-bg"></div>
+  <div class="result-wrap">
+    <div class="sun-rise">🌅</div>
+    <h2 class="result-title" id="nresult-title">DAWN BREAKS</h2>
+    <div class="result-body" id="nresult-body"></div>
+    <button class="px-btn mt-lg" id="btn-to-day">ENTER THE VILLAGE →</button>
+  </div>
+</div>
+
+<!-- ══ DAY DISCUSSION ══════════════════════════════════════════════════════ -->
+<div id="s-day" class="screen">
+  <div class="day-bg"></div>
+  <div class="day-layout">
+    <div class="day-header">
+      <div class="phase-badge village-badge">☀️ DAY <span id="day-round-num">1</span></div>
+      <div class="day-alive" id="day-alive-count">6 alive</div>
+    </div>
+    <div class="alive-grid" id="day-player-grid"></div>
+    <div class="chat-panel">
+      <div class="chat-title">VILLAGE DISCUSSION</div>
+      <div class="chat-log" id="chat-log"></div>
+    </div>
+    <div class="vote-bar">
+      <div class="vote-info">Click a suspect to vote. You must vote.</div>
+      <button class="px-btn vote-btn" id="btn-cast-vote" disabled>CAST VOTE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VOTE RESULT ═════════════════════════════════════════════════════════ -->
+<div id="s-vote-result" class="screen">
+  <div class="day-bg"></div>
+  <div class="result-wrap">
+    <div class="vote-result-icon" id="vresult-icon">💀</div>
+    <h2 class="result-title" id="vresult-title">ELIMINATED</h2>
+    <div class="result-body" id="vresult-body"></div>
+    <div class="role-reveal-box" id="role-reveal-box"></div>
+    <button class="px-btn mt-lg" id="btn-next-night">NEXT NIGHT →</button>
+  </div>
+</div>
+
+<!-- ══ END ════════════════════════════════════════════════════════════════ -->
+<div id="s-end" class="screen">
+  <div class="stars"></div>
+  <div class="end-wrap">
+    <div class="end-icon" id="end-icon">🏆</div>
+    <h2 class="end-title" id="end-title">VILLAGE WINS</h2>
+    <p class="end-sub" id="end-sub">The werewolf was defeated!</p>
+    <div class="final-roles" id="final-roles"></div>
+    <button class="px-btn mt-lg" id="btn-replay">▶ PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
